@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
-import 'home.dart';
+import '../screens/streams.dart';
 
 // Function to handle API call
 Future<void> signIn(BuildContext context, TextEditingController emailController,
@@ -38,7 +38,7 @@ Future<void> signIn(BuildContext context, TextEditingController emailController,
       // Handle successful login
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => HomeScreen()),
+        MaterialPageRoute(builder: (context) => Streams()),
       );
     } else {
       // Handle error response

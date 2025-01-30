@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'constants/Image/image.dart';
-import 'pages/Sing.dart';
+import 'constants/colors.dart';
+import 'constants/image.dart';
+import 'screens/Sing_in.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,6 +17,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        scaffoldBackgroundColor: AppColors.xwhite,
         textTheme: GoogleFonts.manropeTextTheme(
           Theme.of(context).textTheme,
         ),
@@ -52,7 +54,9 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Center(
         child: Image.asset(
           splshImg,
-          width: 200, // Adjust size as needed
+          width: 174,
+          height: 59,
+          // Adjust size as needed
         ),
       ),
     );

@@ -1,0 +1,230 @@
+
+class DashboardScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: CircleAvatar(
+          backgroundImage: NetworkImage('https://via.placeholder.com/150'),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Welcome Back",
+              style: TextStyle(color: Colors.black, fontSize: 14),
+            ),
+            Text(
+              "Mohammed Ameen 👋",
+              style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.notifications, color: Colors.black),
+            onPressed: () {},
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Quick Test Section
+            Card(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _buildDropdown("Stream"),
+                        _buildDropdown("Subject"),
+                        _buildDropdown("Chapter"),
+                      ],
+                    ),
+                    SizedBox(height: 12),
+                    ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.green,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: Text("Quick Test"),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(height: 24),
+
+            // Recent Tests Section
+            Text(
+              "Recent Tests",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 12),
+            _buildRecentTestCard("Chemistry", "Aldehydes, Ketones and Carboxylic Acid", 80),
+            SizedBox(height: 12),
+            _buildRecentTestCard("Chemistry", "Aldehydes, Ketones and Carboxylic Acid", 40),
+            SizedBox(height: 24),
+
+            // My Streams Section
+            Text(
+              "My Streams",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 12),
+            _buildStreamCard("UPSC CSE", "6 Subjects | 84 Chapters"),
+            SizedBox(height: 12),
+            _buildStreamCard("Plus Two Science", "6 Subjects | 64 Chapters"),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdown(String hint) {
+    return Expanded(
+      child: DropdownButtonFormField<String>(
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        items: ["Option 1", "Option 2", "Option 3"]
+            .map((option) => DropdownMenuItem(
+                  value: option,
+                  child: Text(option),
+                ))
+            .toList(),
+        onChanged: (value) {},
+        hint: Text(hint),
+      ),
+    );
+  }
+
+  Widget _buildRecentTestCard(String subject, String chapter, int score) {
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("$subject | Chapter 01", style: TextStyle(fontWeight: FontWeight.bold)),
+                SizedBox(height: 4),
+                Text(chapter),
+                SizedBox(height: 4),
+                Row(
+                  children: [
+                    Text("18/32 Marks Scored"),
+                    SizedBox(width: 8),
+                    Text("12:30 Time Taken"),
+                  ],
+                ),
+              ],
+            ),
+            Column(
+              children: [
+                Text(
+                  "$score%",
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: score >= 50 ? Colors.green : Colors.red,
+                  ),
+                ),
+                SizedBox(height: 8),
+                ElevatedButton(
+                  onPressed: () {},
+                  child: Text("Retake Test"),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStreamCard(String title, String description) {
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Icon(Icons.school, size: 40, color: Colors.blue),
+            SizedBox(width: 16),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(description),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+-----------------------------------------
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Centered Image with Border'),
+        ),
+        body: Center( // Center the content vertically and horizontally
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: Colors.grey, // Set border color to grey
+                width: 2.0, // Set border width (optional)
+              ),
+            ),
+            child: Image.asset( // Replace with your image path
+              'assets/your_image.png', // Provide the correct path to your image asset
+              fit: BoxFit.contain, // Choose how the image should fit within the container
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+ 
+
+
+
+

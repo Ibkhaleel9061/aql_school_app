@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:machinetestlqal/constants/colors.dart';
+import 'package:machinetestlqal/constants/group_gridviewlist.dart';
+
+import 'package:machinetestlqal/widget/searchBar.dart';
+
+import '../widget/StreamBar.dart';
+
+class Streams extends StatelessWidget {
+  const Streams({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Sample data
+    final List<Map<String, dynamic>> items = [
+      {'image': upseusc, 'title': 'UPSC CSE', 'color': AppColors.cyan},
+      {'image': neet, 'title': 'NEET', 'color': AppColors.pink},
+      {'image': jee, 'title': 'JEE', 'color': AppColors.pink},
+      {'image': cat, 'title': 'CAT', 'color': AppColors.cyan},
+      {'image': gate, 'title': 'GATE', 'color': AppColors.cyan},
+      {'image': jee, 'title': 'SSC', 'color': AppColors.cyan},
+      {'image': cat, 'title': 'IIMA', 'color': AppColors.cyan},
+      {'image': jee, 'title': 'JEE', 'color': AppColors.pink},
+    ];
+
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            const SizedBox(height: 16),
+            Streambar(),
+            SearchBarx(onChanged: (value) {}),
+            Flexible(
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2, // Number of columns
+                  crossAxisSpacing: 8.0,
+                  mainAxisSpacing: 8.0,
+                  childAspectRatio: 165 / 145, // Width to height ratio
+                ),
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return Card(
+                    color: item['color'], // Use color from items
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.0),
+                    ),
+                    elevation: 0,
+
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          item['image']!,
+                          height: 56, // Smaller image
+                        ),
+                        SizedBox(height: 8.0),
+                        Text(
+                          item['title']!,
+                          style: TextStyle(
+                              fontSize: 24, fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
