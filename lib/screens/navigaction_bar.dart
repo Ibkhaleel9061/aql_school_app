@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:machinetestlqal/screens/homescreen.dart';
+import 'package:machinetestlqal/screens/home/homescreen.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:machinetestlqal/screens/stream/steramscreen.dart';
+import 'package:machinetestlqal/screens/subject/subject.dart';
 
 // Navigation Bar widget
 class NavigationBarx extends StatefulWidget {
@@ -16,8 +18,8 @@ class _NavigationBarState extends State<NavigationBarx> {
   int _selectedIndex = 0;
   final List<Widget> _pages = [
     Homescreen(),
-    Center(child: Text('Subjects Page')),
-    Center(child: Text('Streams Page')),
+    SubjectScreen(),
+    StreamScreen(),
     Center(child: Text('Profile Page')),
   ];
 
@@ -36,23 +38,6 @@ class _NavigationBarState extends State<NavigationBarx> {
         unselectedFontSize: 18,
         selectedIconTheme: const IconThemeData(size: 33.0),
         unselectedIconTheme: const IconThemeData(size: 30.0),
-
-        // selectedLabelStyle: TextStyle(
-        //   fontSize: 20,
-        //   fontWeight: FontWeight.bold,
-        //   color: Colors.blue,
-        // ),
-        // unselectedLabelStyle: TextStyle(
-        //   fontSize: 18,
-        //   fontWeight: FontWeight.normal,
-        //   color: Colors.grey,
-        // ),
-        // selectedIconTheme: IconThemeData(
-        //   size: 33.0,
-        // ),
-        // unselectedIconTheme: IconThemeData(
-        //   size: 30.0,
-        // ),
 
         //navigation bar icons
         onTap: (index) {

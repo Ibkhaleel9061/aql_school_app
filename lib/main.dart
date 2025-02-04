@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'constants/colors.dart';
 import 'constants/image.dart';
-import 'screens/Sing_in.dart';
+import 'screens/auth/Sing_in.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,6 +18,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: AppColors.xwhite,
+        //app all text fonts
         textTheme: GoogleFonts.manropeTextTheme(
           Theme.of(context).textTheme,
         ),

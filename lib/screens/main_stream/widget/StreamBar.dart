@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:machinetestlqal/widget/navigaction_bar.dart';
+import 'package:machinetestlqal/screens/navigaction_bar.dart';
 
 class Streambar extends StatelessWidget {
   const Streambar({

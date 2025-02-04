@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:machinetestlqal/constants/icons.dart';
+import 'package:machinetestlqal/screens/main_stream/main_streams.dart';
 
 import 'package:machinetestlqal/widget/button.dart';
 
-import '../constants/image.dart';
-import '../constants/colors.dart';
+import '../../constants/image.dart';
+import '../../constants/colors.dart';
 import 'sign_up.dart';
-import 'streams.dart';
 
 class SignInPage extends StatelessWidget {
   SignInPage({super.key});

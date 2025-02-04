@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:machinetestlqal/widget/button.dart';
-import 'package:machinetestlqal/widget/stringcolor.dart';
-import '../constants/image.dart';
-import '../constants/colors.dart';
+import 'package:machinetestlqal/screens/auth/widget/stringcolor.dart';
+import '../../constants/image.dart';
+import '../../constants/colors.dart';
 
 class SignUpPage extends StatelessWidget {
   SignUpPage({super.key});

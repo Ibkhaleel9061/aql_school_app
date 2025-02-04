@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:machinetestlqal/constants/colors.dart';
 import 'package:machinetestlqal/constants/group_gridviewlist.dart';
+import 'package:machinetestlqal/screens/main_stream/widget/StreamBar.dart';
 
 import 'package:machinetestlqal/widget/searchBar.dart';
-
-import '../widget/StreamBar.dart';
 
 class Streams extends StatelessWidget {
   const Streams({super.key});
@@ -29,7 +28,10 @@ class Streams extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 16),
+            //Main  Stream bar
             Streambar(),
+            //SearchBar
+
             SearchBarx(onChanged: (value) {}),
             Flexible(
               child: GridView.builder(

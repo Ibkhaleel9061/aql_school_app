@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../constants/colors.dart';
+import '../../../constants/colors.dart';
+
+// stream bar stream page
 
 class StreamAppBar extends StatelessWidget {
   final String title;

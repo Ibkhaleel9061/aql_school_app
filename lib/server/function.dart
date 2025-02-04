@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
-import '../screens/streams.dart';
+import 'package:machinetestlqal/screens/main_stream/main_streams.dart';
 
 // Function to handle API call
 Future<void> signIn(BuildContext context, TextEditingController emailController,

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:machinetestlqal/constants/colors.dart';
-import 'package:machinetestlqal/constants/group_gridviewlist.dart';
-
 import 'package:machinetestlqal/constants/icons.dart';
 import 'package:machinetestlqal/constants/image.dart';
+import 'package:machinetestlqal/screens/home/widget/allstream.dart';
+import 'package:machinetestlqal/screens/home/widget/dropdownbutton.dart';
+import 'package:machinetestlqal/widget/stremcardiceblue.dart';
+
+import 'widget/recent_test.dart';
 
 class Homescreen extends StatelessWidget {
   const Homescreen({super.key});
@@ -21,7 +23,7 @@ class Homescreen extends StatelessWidget {
                 Container(
                   // Background Layer
                   width: double.infinity,
-                  height: 250,
+                  height: 200,
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: AssetImage(bgmomandchild), // Background image
@@ -32,7 +34,7 @@ class Homescreen extends StatelessWidget {
                   child: Stack(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(top: 80),
+                        padding: const EdgeInsets.only(top: 30),
                         child: Container(
                           alignment: Alignment.centerLeft,
                           height: 80,
@@ -88,23 +90,30 @@ class Homescreen extends StatelessWidget {
                               icon: const Icon(
                                 Iconsax.notification,
                                 color: Colors.white,
-                                size: 35.0,
+                                size: 32.0,
                               ),
                               onPressed: () {},
                             ),
                             Positioned(
                               right: 8,
-                              top: 8,
+                              top: 3,
                               child: Container(
-                                padding: const EdgeInsets.all(5),
-                                decoration: const BoxDecoration(
+                                width: 20,
+                                height: 20,
+                                decoration: BoxDecoration(
                                   color: Colors.red,
-                                  shape: BoxShape.circle,
+                                  shape: BoxShape.rectangle,
+                                  borderRadius: BorderRadius.circular(3),
                                 ),
-                                child: const Text(
-                                  '3+',
-                                  style: TextStyle(
-                                      fontSize: 12, color: Colors.white),
+                                child: Center(
+                                  child: const Text(
+                                    '3+',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
@@ -116,7 +125,7 @@ class Homescreen extends StatelessWidget {
                 ),
                 // Foreground Layer containing the dropdown buttons 'Stream', 'Subject', 'Chapter'
                 Container(
-                  margin: const EdgeInsets.only(top: 220, left: 20, right: 20),
+                  margin: const EdgeInsets.only(top: 160, left: 20, right: 20),
                   width: double.infinity,
                   height: 330,
                   padding: const EdgeInsets.all(12),
@@ -162,7 +171,7 @@ class Homescreen extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.paste, //Iconsax.receipt_edit,
+                              Icon(Iconsax.receipt_edit, //Iconsax.receipt_edit,
                                   size: 20,
                                   color: Colors.white),
                               SizedBox(width: 8),
@@ -176,50 +185,59 @@ class Homescreen extends StatelessWidget {
                 ),
               ],
             ),
-            Container(
-              margin: const EdgeInsets.only(top: 12),
-              color: Colors.yellow,
-              width: double.infinity,
-              height: 330,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 10, right: 10, top: 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Recent Test',
-                          style: TextStyle(
-                              fontSize: 20, fontWeight: FontWeight.w900),
-                        ),
-                        Spacer(),
-                        InkWell(
-                          onTap: () {
-                            print('See More');
-                          },
-                          child: Text(
-                            "See More",
-                            style: TextStyle(color: Colors.blue, fontSize: 16),
-                          ),
-                        )
-                      ],
+            // Recent Test Container
+            Padding(
+              padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
+              child: Row(
+                children: [
+                  Text(
+                    'Recent Test',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                  ),
+                  Spacer(),
+                  InkWell(
+                    onTap: () {
+                      print('See More');
+                    },
+                    child: Text(
+                      "See More",
+                      style: TextStyle(color: Colors.blue, fontSize: 16),
                     ),
-                    RecentTest(),
-                    SizedBox(height: 10),
-                    RecentTest(),
-                  ],
-                ),
+                  )
+                ],
               ),
             ),
+            // Recent Test Cards
+            Padding(
+              padding: const EdgeInsets.only(
+                  top: 12, left: 20, right: 20, bottom: 10),
+              child: Column(
+                children: [
+                  RecentTestCard(
+                      title: 'Aldehydes, ketones and\ncarboxylic acids',
+                      score: 80,
+                      chapter: 'Chermstry | Chapter 1',
+                      onRetake: () {}),
+                  SizedBox(height: 10),
+                  RecentTestCard(
+                      title: 'Aldehydes, ketones and\ncarboxylic acids',
+                      score: 40,
+                      chapter: 'Chermstry | Chapter 1',
+                      onRetake: () {}),
+                ],
+              ),
+            ),
+            //
+
             //My stream container
             Container(
-              margin: const EdgeInsets.only(top: 12),
-              //color: Colors.green,
               width: double.infinity,
-              height: 127,
+              height: 137,
               child: Padding(
-                padding: const EdgeInsets.only(left: 10, right: 10, top: 0),
+                padding: const EdgeInsets.only(
+                  left: 20,
+                  right: 20,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -233,159 +251,56 @@ class Homescreen extends StatelessWidget {
                         Spacer(),
                       ],
                     ),
-                    Container(
-                      height: 100,
-                      child: Card(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        elevation: 0,
-                        //elevation: 0,*************************
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            children: [
-                              SizedBox(width: 10),
-                              Container(
-                                width: 72,
-                                height: 72,
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    color: Colors.grey,
-                                    width: 2.0,
-                                  ),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(12.0),
-                                  child: Image.asset(
-                                    // Replace with your image path
-                                    upseusc, // Provide the correct path to your image asset
-                                    fit: BoxFit
-                                        .contain, // Choose how the image should fit within the container
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding:
-                                    const EdgeInsets.only(left: 8.0, top: 15),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'UPSC CSE',
-                                      style: TextStyle(
-                                        fontSize: 22,
-                                        fontWeight: FontWeight.w900,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                    Text(
-                                      '6 Subjects | 84 Chapters',
-                                      style: TextStyle(
-                                          fontSize: 18, color: Colors.black54),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Spacer(),
-                              Padding(
-                                padding: const EdgeInsets.all(25.0),
-                                child: Icon(Icons.verified_rounded,
-                                    size: 24, color: Colors.green),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+
+                    //My Sreams Container
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: StreamCardiceblue(),
                     ),
                   ],
                 ),
               ),
-            )
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class RecentTest extends StatelessWidget {
-  const RecentTest({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: 146,
-      color: Colors.blue,
-    );
-  }
-}
-
-// Drop down button widget
-class Dropdownbutton extends StatefulWidget {
-  final String iconpath;
-  final String hint;
-  final List<String> items;
-
-  const Dropdownbutton({
-    required this.iconpath,
-    required this.hint,
-    required this.items,
-    super.key,
-  });
-
-  @override
-  _CustomDropdownState createState() => _CustomDropdownState();
-}
-
-class _CustomDropdownState extends State<Dropdownbutton> {
-  // String? selectedValue;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Column(
-        children: [
-          DropdownButtonFormField<String>(
-            decoration: InputDecoration(
-              enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.black12),
-                borderRadius: BorderRadius.circular(10),
+            ),
+            //All Stream Container ************
+            Padding(
+              padding: const EdgeInsets.only(left: 20, right: 20, top: 0),
+              child: Row(
+                children: [
+                  Text(
+                    'All Steram',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                  ),
+                  Spacer(),
+                  InkWell(
+                    onTap: () {
+                      print('See More');
+                    },
+                    child: Text(
+                      "See More",
+                      style: TextStyle(color: Colors.blue, fontSize: 16),
+                    ),
+                  )
+                ],
               ),
-              focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.black12),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              prefixIcon: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: SvgPicture.asset(
-                  widget.iconpath,
-                  width: 24,
-                  height: 24,
+            ),
+            //All Stream Cards Container
+            Padding(
+              padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
+              child: Container(
+                height: 250,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    AllStremramCard(),
+                    AllStremramCard(),
+                    AllStremramCard(),
+                    AllStremramCard()
+                  ],
                 ),
               ),
             ),
-            hint: Text(widget.hint),
-            // value: selectedValue,
-            onChanged: (newValue) {
-              setState(() {
-                // selectedValue = newValue;
-                print(newValue);
-              });
-            },
-            items: widget.items.map((item) {
-              return DropdownMenuItem(
-                value: item,
-                child: Text(item),
-              );
-            }).toList(),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -15,3 +15,18 @@ const searchIcon = "assets/Icons/search-normal.svg";
 const streamIcon = "assets/Icons/stream.svg";
 const subjectIcon = "assets/Icons/subject.svg";
 const chapterIcon = "assets/Icons/chapter.svg";
+
+// Subject page content icons List views icons
+
+const biology = "assets/subjecticons/biology.svg";
+const chermistry = "assets/subjecticons/chermistry.svg";
+const english = "assets/subjecticons/english.svg";
+const math = "assets/subjecticons/math.svg";
+const physic = "assets/subjecticons/physic.svg";
+// home page subscribe crown icon
+const crown = "assets/Icons/crown.svg";
+
+// check circle / timer
+
+const checkCircle = "assets/Icons/Check_circle.svg";
+const timer = "assets/Icons/timer.svg";
