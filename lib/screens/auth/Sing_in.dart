@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:machinetestlqal/constants/icons.dart';
-import 'package:machinetestlqal/screens/main_stream/main_streams.dart';
+import 'package:machinetestlqal/provider/AthuProvider.dart';
 
 import 'package:machinetestlqal/widget/button.dart';
+import 'package:provider/provider.dart';
 
 import '../../constants/image.dart';
 import '../../constants/colors.dart';
@@ -12,10 +13,6 @@ import 'sign_up.dart';
 
 class SignInPage extends StatelessWidget {
   SignInPage({super.key});
-
-  // Controllers to get user input
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -81,89 +78,96 @@ class SignInPage extends StatelessWidget {
 
                 const SizedBox(height: 20),
                 // Email Field
-                TextField(
-                  controller: emailController,
-                  decoration: InputDecoration(
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: SvgPicture.asset(
-                        emailIcon,
-                        height: 22,
-                        width: 22,
+                Consumer<AuthProvider>(builder: (context, data, child) {
+                  return Column(
+                    children: [
+                      TextField(
+                        controller: data.emailController,
+                        decoration: InputDecoration(
+                          prefixIcon: Padding(
+                            padding: const EdgeInsets.all(15.0),
+                            child: SvgPicture.asset(
+                              emailIcon,
+                              height: 22,
+                              width: 22,
+                            ),
+                          ),
+                          hintText: 'Email ID',
+                          hintStyle:
+                              TextStyle(color: Colors.grey, fontSize: 25),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Colors.black12,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: const BorderSide(color: Colors.black12),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 15.0, vertical: 15.0),
+                        ),
                       ),
-                    ),
-                    hintText: 'Email ID',
-                    hintStyle: TextStyle(color: Colors.grey, fontSize: 25),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color: Colors.black12,
+                      const SizedBox(height: 20),
+                      // Password Field
+                      TextField(
+                        controller: data.passwordController,
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          prefixIcon: Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: SvgPicture.asset(
+                              passwordIcon,
+                              height: 22,
+                              width: 22,
+                            ),
+                          ),
+                          suffixIcon: Padding(
+                            padding: const EdgeInsets.all(19.0),
+                            child: SvgPicture.asset(
+                              hideIcon,
+                              height: 17,
+                              width: 17,
+                            ),
+                          ),
+                          hintText: 'Password',
+                          hintStyle:
+                              TextStyle(color: Colors.grey, fontSize: 25),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.black12),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: const BorderSide(color: Colors.black12),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 15.0, vertical: 15.0),
+                        ),
                       ),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(color: Colors.black12),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 15.0, vertical: 15.0),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                // Password Field
-                TextField(
-                  controller: passwordController,
-                  obscureText: true,
-                  decoration: InputDecoration(
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: SvgPicture.asset(
-                        passwordIcon,
-                        height: 22,
-                        width: 22,
-                      ),
-                    ),
-                    suffixIcon: Padding(
-                      padding: const EdgeInsets.all(19.0),
-                      child: SvgPicture.asset(
-                        hideIcon,
-                        height: 17,
-                        width: 17,
-                      ),
-                    ),
-                    hintText: 'Password',
-                    hintStyle: TextStyle(color: Colors.grey, fontSize: 25),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.black12),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(color: Colors.black12),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 15.0, vertical: 15.0),
-                  ),
-                ),
-                const SizedBox(height: 43),
-                SinButton(
-                    text: 'Sing in',
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => Streams()),
-                      );
-                    }
-                    // onPressed: () => signIn(
-                    //           context,
-                    //           emailController,
-                    //           passwordController,
-                    //         ),
-                    ),
+                      const SizedBox(height: 43),
+                      SinButton(
+                        text: 'Sing in',
+                        onPressed: () {
+                          final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                          authProvider.login(context);
+                        //  AuthProvider().login(context);
+ 
+                          // print(data.emailController.text);
 
-                const SizedBox(height: 60),
+                          print('button clicked');
+                        },
+                      ),
+
+                      const SizedBox(height: 60),
+                      
+                    ],
+                  );
+                }),
                 // Sign-Up Link
                 Center(
                   child: GestureDetector(

@@ -1,29 +1,33 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:machinetestlqal/provider/AthuProvider.dart';
+import 'package:provider/provider.dart';
 import 'constants/colors.dart';
 import 'constants/image.dart';
 import 'screens/auth/Sing_in.dart';
 
 void main() {
   runApp(const MyApp());
-}
+}  
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: AppColors.xwhite,
-        //app all text fonts
-        textTheme: GoogleFonts.manropeTextTheme(
-          Theme.of(context).textTheme,
+    return MultiProvider(providers:[ChangeNotifierProvider(create: (_) => AuthProvider())],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          scaffoldBackgroundColor: AppColors.xwhite,
+          //app all text fonts
+          textTheme: GoogleFonts.manropeTextTheme(
+            Theme.of(context).textTheme,
+          ),
         ),
+        home: const SplashScreen(),
       ),
-      home: const SplashScreen(),
     );
   }
 }
