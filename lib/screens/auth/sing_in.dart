@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:machinetestlqal/constants/icons.dart';
-import 'package:machinetestlqal/provider/AthuProvider.dart';
+import 'package:machinetestlqal/provider/athu_provider.dart';
 
 import 'package:machinetestlqal/widget/button.dart';
 import 'package:provider/provider.dart';
@@ -155,10 +155,9 @@ class SignInPage extends StatelessWidget {
                         onPressed: () {
                           final authProvider = Provider.of<AuthProvider>(context, listen: false);
                           authProvider.login(context);
-                        //  AuthProvider().login(context);
- 
-                          // print(data.emailController.text);
-
+                          // Clear text fields
+                          data.emailController.clear();
+                          data.passwordController.clear();
                           print('button clicked');
                         },
                       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:machinetestlqal/screens/main_stream/main_streams.dart';
 import 'package:machinetestlqal/widget/button.dart';
 import 'package:machinetestlqal/screens/auth/widget/stringcolor.dart';
 import '../../constants/image.dart';
@@ -130,7 +131,14 @@ class SignUpPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   // Sign-In Button
-                  SinButton(text: 'Sing Up', onPressed: () {}),
+                  SinButton(
+                      text: 'Sing Up',
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => Streams()),
+                        );
+                      }),
                 ],
               ),
             ),
