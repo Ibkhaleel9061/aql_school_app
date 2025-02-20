@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:machinetestlqal/constants/colors.dart';
 import 'package:machinetestlqal/constants/icons.dart';
-import 'package:machinetestlqal/widget/searchBar.dart';
+import 'package:machinetestlqal/widgets/searchBar.dart';
 
 class SubjectScreen extends StatefulWidget {
   @override

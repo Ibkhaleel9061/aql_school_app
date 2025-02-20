@@ -5,17 +5,27 @@ import 'package:machinetestlqal/constants/icons.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class RecentTestCard extends StatelessWidget {
-  final String title;
   final int score;
+  final int? chapterNo;
+  final int? totalscror;
+  final int? marke;
+  final String duration;
+  final String title;
+  final String subject;
   final VoidCallback onRetake;
-  final String chapter;
 
-  const RecentTestCard({
+
+   RecentTestCard({
     Key? key,
     required this.title,
     required this.score,
     required this.onRetake,
-    required this.chapter,
+    required this.chapterNo,
+    required this.subject,
+    required this.totalscror,
+    required this.marke,
+    required this.duration
+
   }) : super(key: key);
 
   @override
@@ -37,14 +47,30 @@ class RecentTestCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(chapter,
-                              style: TextStyle(
-                                fontSize: 16,
-                              )),
+                          Row(
+                            children: [
+                              Text(subject,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                  )),
+                                  Text(' | ',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                  )),
+                                  Text('Chapter $chapterNo',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                  ))
+                            ],
+                          ),
                           SizedBox(height: 5),
-                          Text(title,
-                              style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.bold)),
+                          SizedBox(
+                            width: 250,
+                            child: Text(title,
+                            overflow: TextOverflow.clip,
+                                style: TextStyle(
+                                    fontSize: 18, fontWeight: FontWeight.bold)),
+                          ),
                         ],
                       ),
                     ),
@@ -96,7 +122,7 @@ class RecentTestCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "18/32",
+                          "$marke/$totalscror",
                           style: TextStyle(
                               fontSize: 25,
                               fontWeight: FontWeight.bold,
@@ -119,7 +145,7 @@ class RecentTestCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "12:30",
+                          "$duration",//12:00
                           style: TextStyle(
                               fontSize: 25,
                               fontWeight: FontWeight.bold,
@@ -148,9 +174,7 @@ class RecentTestCard extends StatelessWidget {
               ),
               // Retake Test Button
 
-              Column(
-                children: [],
-              )
+             
             ],
           ),
         ));

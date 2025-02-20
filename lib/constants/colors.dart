@@ -4,6 +4,7 @@ class AppColors {
   // Primary Colors
   static const Color xwhite = Colors.white;
   static const Color black = Colors.black;
+  static const Color green = Colors.green;
   static const Color grey = Colors.grey;
   static final Color? grey100 = Colors.grey[100];
   static const Color buttoncolor = Color.fromRGBO(20, 191, 158, 1);
@@ -20,4 +21,8 @@ class AppColors {
   static const Color iceblue = Color(0xFFECFDFF);
   static const Color blushpink = Color(0xFFFFECF3);
   static const Color textcolor = Color(0xFF324B4F);
+  
+  
+  
+
 }

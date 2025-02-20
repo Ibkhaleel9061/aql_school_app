@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:machinetestlqal/provider/athu_provider.dart';
-import 'package:machinetestlqal/provider/exam_result_provider.dart';
+import 'package:machinetestlqal/constants/global_varible.dart';
+import 'package:machinetestlqal/providers/athu_provider.dart';
+import 'package:machinetestlqal/providers/exame_result_provider.dart';
 import 'package:machinetestlqal/screens/auth/sing_in.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => ExameResultProvider())
+        ChangeNotifierProvider(create: (_) => ExamResultProvider())
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -50,27 +51,31 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    checkToken();
     // Navigate to HomeScreen after 3 seconds
     Timer(const Duration(seconds: 10), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => SignInPage()),
-      );
+      checkToken();
+      Provider.of<ExamResultProvider>(context, listen: false).fetchExamResults();
+      // );
     });
   }
 
-  // Method to check token in SharedPreferences
+  // Method to check token in get  SharedPreferences 
   Future<void> checkToken() async {
     final prefs = await SharedPreferences.getInstance();
-    final String? token = prefs.getString('authToken');
+    token = prefs.getString('authToken') ?? '';
+    studentId = prefs.getString('authUserId') ?? '';
+    userName = prefs.getString('authUserName') ?? '';
+    userrole = prefs.getString('authUserRole') ?? '';
 
     // Delay for splash screen effect
-    await Future.delayed(const Duration(seconds: 3));
-
+    await Future.delayed(const Duration(seconds: 1));
     // Check if token exists
-    if (token != null && token.isNotEmpty) {
-      debugPrint('Token success');//$token
+    if (token != '' && token.isNotEmpty) {
+      debugPrint('***Token success***'); //$token
+      debugPrint(token);
+      debugPrint(studentId);
+      debugPrint(userName);
+      debugPrint(userrole);
       // Token found, navigate to Home Page
       Navigator.pushReplacement(
         context,

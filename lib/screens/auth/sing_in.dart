@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:machinetestlqal/constants/icons.dart';
-import 'package:machinetestlqal/provider/athu_provider.dart';
+import 'package:machinetestlqal/providers/athu_provider.dart';
 
-import 'package:machinetestlqal/widget/button.dart';
+import 'package:machinetestlqal/widgets/button.dart';
 import 'package:provider/provider.dart';
 
 import '../../constants/image.dart';

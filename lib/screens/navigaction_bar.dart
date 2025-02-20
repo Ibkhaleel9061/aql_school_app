@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:machinetestlqal/screens/home/homescreen.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:machinetestlqal/screens/profile/profileScreen.dart';
 import 'package:machinetestlqal/screens/stream/steramscreen.dart';
 import 'package:machinetestlqal/screens/subject/subject.dart';
 
@@ -20,7 +21,7 @@ class _NavigationBarState extends State<NavigationBarx> {
     Homescreen(),
     SubjectScreen(),
     StreamScreen(),
-    Center(child: Text('Profile Page')),
+    UserProfile( ),
   ];
 
   @override
@@ -59,7 +60,8 @@ class _NavigationBarState extends State<NavigationBarx> {
             label: 'Streams',
           ),
           BottomNavigationBarItem(
-              icon: Icon(Iconsax.user), label: 'My Profile'),
+              icon: Icon(Iconsax.user), 
+              label: 'My Profile'),
         ],
       ),
     );

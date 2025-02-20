@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:machinetestlqal/screens/main_stream/main_streams.dart';
-import 'package:machinetestlqal/widget/button.dart';
+import 'package:machinetestlqal/widgets/button.dart';
 import 'package:machinetestlqal/screens/auth/widget/stringcolor.dart';
 import '../../constants/image.dart';
 import '../../constants/colors.dart';

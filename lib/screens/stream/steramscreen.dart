@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:machinetestlqal/constants/colors.dart';
-import 'package:machinetestlqal/widget/streamcardblushpink.dart';
-import 'package:machinetestlqal/widget/stremcardiceblue.dart';
+import 'package:machinetestlqal/widgets/streamcardblushpink.dart';
+import 'package:machinetestlqal/widgets/stremcardiceblue.dart';
 
-import 'package:machinetestlqal/widget/searchBar.dart';
+import 'package:machinetestlqal/widgets/searchBar.dart';
 
 class StreamScreen extends StatefulWidget {
   @override
@@ -28,6 +28,7 @@ class _StreamsPageState extends State<StreamScreen> {
       ),
       body: Column(
         children: [
+          
           //Search Bar
           Padding(
               padding: const EdgeInsets.all(16.0),

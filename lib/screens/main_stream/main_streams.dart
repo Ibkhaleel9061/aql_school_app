@@ -3,7 +3,7 @@ import 'package:machinetestlqal/constants/colors.dart';
 import 'package:machinetestlqal/constants/group_gridviewlist.dart';
 import 'package:machinetestlqal/screens/main_stream/widget/StreamBar.dart';
 
-import 'package:machinetestlqal/widget/searchBar.dart';
+import 'package:machinetestlqal/widgets/searchBar.dart';
 
 class Streams extends StatelessWidget {
   const Streams({super.key});
