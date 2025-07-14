@@ -1,32 +1,43 @@
-// forme de l'icone
-const emailIcon = "assets/Icons/Message.svg";
-const passwordIcon = "assets/Icons/Lock.svg";
-const hideIcon = "assets/Icons/Hide.svg";
+// base path for icons
+const String icons = 'assets/icons/';
 
-//Navigation bar icons
-const home = 'assets/Icons/home.svg';
-const education = 'assets/Icons/teacher.svg';
-const doc = 'assets/Icons/document-text.svg';
-const user = 'assets/Icons/user.svg';
+// base path for subject icons
+const String subjectIcons = 'assets/subjecticons/';
 
-const searchIcon = "assets/Icons/search-normal.svg";
+class AppIcons {
+  // Authentication & Forms
+  static const String emailIcon = '${icons}Message.svg';
+  static const String passwordIcon = '${icons}Lock.svg';
+  static const String hideIcon = '${icons}Hide.svg';
+  static const String showIcon = '${icons}Show.svg';
 
-// home page container  icons "stream " "subject" "chapter"
-const streamIcon = "assets/Icons/stream.svg";
-const subjectIcon = "assets/Icons/subject.svg";
-const chapterIcon = "assets/Icons/chapter.svg";
+  // Navigation Bar Icons
+  static const String home = '${icons}home.svg';
+  static const String education = '${icons}teacher.svg';
+  static const String document = '${icons}document-text.svg';
+  static const String user = '${icons}user.svg';
 
-// Subject page content icons List views icons
+  // Search Icon
+  static const String searchIcon = '${icons}search-normal.svg';
 
-const biology = "assets/subjecticons/biology.svg";
-const chermistry = "assets/subjecticons/chermistry.svg";
-const english = "assets/subjecticons/english.svg";
-const math = "assets/subjecticons/math.svg";
-const physic = "assets/subjecticons/physic.svg";
-// home page subscribe crown icon
-const crown = "assets/Icons/crown.svg";
+  // Home Page Container Icons
+  static const String streamIcon = '${icons}stream.svg';
+  static const String subjectIcon = '${icons}subject.svg';
+  static const String chapterIcon = '${icons}chapter.svg';
 
-// check circle / timer
+  // Subject Page Content Icons (List views icons)
+  static const String biology = '${subjectIcons}biology.svg';
+  static const String chemistry =
+      '${subjectIcons}chermistry.svg'; // Note: corrected typo if intended as 'chemistry'
+  static const String english = '${subjectIcons}english.svg';
+  static const String math = '${subjectIcons}math.svg';
+  static const String physics =
+      '${subjectIcons}physic.svg'; // Note: corrected typo if intended as 'physics'
 
-const checkCircle = "assets/Icons/Check_circle.svg";
-const timer = "assets/Icons/timer.svg";
+  // Home Page Subscribe Crown Icon
+  static const String crown = '${icons}crown.svg';
+
+  // Check Circle / Timer
+  static const String checkCircle = '${icons}Check_circle.svg';
+  static const String timer = '${icons}timer.svg';
+}

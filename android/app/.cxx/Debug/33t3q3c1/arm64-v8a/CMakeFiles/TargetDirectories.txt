@@ -1,2 +1,0 @@
-/home/khaleel/My_all_project/machine_test_lqal/android/app/.cxx/Debug/33t3q3c1/arm64-v8a/CMakeFiles/edit_cache.dir
-/home/khaleel/My_all_project/machine_test_lqal/android/app/.cxx/Debug/33t3q3c1/arm64-v8a/CMakeFiles/rebuild_cache.dir

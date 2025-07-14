@@ -1,9 +1,8 @@
+import 'package:aql_school_app/constants/colors.dart';
+import 'package:aql_school_app/constants/group_gridviewlist.dart';
+import 'package:aql_school_app/screens/main_stream/widget/StreamBar.dart';
+import 'package:aql_school_app/widgets/searchBar.dart';
 import 'package:flutter/material.dart';
-import 'package:machinetestlqal/constants/colors.dart';
-import 'package:machinetestlqal/constants/group_gridviewlist.dart';
-import 'package:machinetestlqal/screens/main_stream/widget/StreamBar.dart';
-
-import 'package:machinetestlqal/widgets/searchBar.dart';
 
 class Streams extends StatelessWidget {
   const Streams({super.key});
@@ -28,41 +27,44 @@ class Streams extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 16),
-            //Main  Stream bar
+            // Main Stream bar
             Streambar(),
-            //SearchBar
 
-            SearchBarx(onChanged: (value) {}),
-            Flexible(
+            // SearchBar - Modified to work in Column
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: SearchBarx(onChanged: (value) {}),
+            ),
+
+            // GridView
+            Expanded(
               child: GridView.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2, // Number of columns
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
                   crossAxisSpacing: 8.0,
                   mainAxisSpacing: 8.0,
-                  childAspectRatio: 165 / 145, // Width to height ratio
+                  childAspectRatio: 165 / 145,
                 ),
                 itemCount: items.length,
                 itemBuilder: (context, index) {
                   final item = items[index];
                   return Card(
-                    color: item['color'], // Use color from items
+                    color: item['color'],
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16.0),
                     ),
                     elevation: 0,
-
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(
-                          item['image']!,
-                          height: 56, // Smaller image
-                        ),
-                        SizedBox(height: 8.0),
+                        Image.asset(item['image']!, height: 56),
+                        const SizedBox(height: 8.0),
                         Text(
                           item['title']!,
-                          style: TextStyle(
-                              fontSize: 24, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),

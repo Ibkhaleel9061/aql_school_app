@@ -1,5 +1,5 @@
-const cat = 'assets/Groupsgrid/CAT.png';
-const gate = 'assets/Groupsgrid/GATE.png';
-const upseusc = 'assets/Groupsgrid/UPSE USC.png';
-const jee = 'assets/Groupsgrid/JEE.png';
-const neet = 'assets/Groupsgrid/NEET.png';
+const cat = 'assets/groupsgrid/CAT.png';
+const gate = 'assets/groupsgrid/GATE.png';
+const upseusc = 'assets/groupsgrid/UPSE USC.png';
+const jee = 'assets/groupsgrid/JEE.png';
+const neet = 'assets/groupsgrid/NEET.png';

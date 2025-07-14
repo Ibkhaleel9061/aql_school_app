@@ -1,6 +1,6 @@
 {
-    "name": "machinetestlqal",
-    "short_name": "machinetestlqal",
+    "name": "aql_school_app",
+    "short_name": "aql_school_app",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

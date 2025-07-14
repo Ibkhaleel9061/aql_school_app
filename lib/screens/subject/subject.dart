@@ -1,8 +1,8 @@
+import 'package:aql_school_app/constants/colors.dart';
+import 'package:aql_school_app/constants/icons.dart';
+import 'package:aql_school_app/widgets/searchBar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:machinetestlqal/constants/colors.dart';
-import 'package:machinetestlqal/constants/icons.dart';
-import 'package:machinetestlqal/widgets/searchBar.dart';
 
 class SubjectScreen extends StatefulWidget {
   @override
@@ -28,15 +28,12 @@ class _SubjectPageState extends State<SubjectScreen> {
         children: [
           // Search bar
           Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: SearchBarx(onChanged: (value) {})),
+            padding: const EdgeInsets.all(16.0),
+            child: SearchBarx(onChanged: (value) {}),
+          ),
 
           //List view for subjacent
-          Expanded(
-            child: ListView(
-              children: _SubjectLists(),
-            ),
-          ),
+          Expanded(child: ListView(children: _SubjectLists())),
         ],
       ),
     );
@@ -44,65 +41,57 @@ class _SubjectPageState extends State<SubjectScreen> {
 
   List<Widget> _SubjectLists() {
     return [
-      // Stream List items
+      // Subject List items
       _buildStreamCard(
-        'Biolagie ',
-        biology,
+        'Biology', // Fixed spelling
+        AppIcons.biology,
         AppColors.iceblue,
       ),
       _buildStreamCard(
-        'Chermistry',
-        chermistry,
+        'Chemistry', // Fixed spelling
+        AppIcons.chemistry,
         AppColors.iceblue,
       ),
       _buildStreamCard(
-        'pyhsic',
-        physic,
+        'Physics', // Fixed spelling
+        AppIcons.physics,
         AppColors.blushpink,
       ),
       _buildStreamCard(
-        'Chermistry',
-        chermistry,
+        'Chemistry', // Fixed spelling
+        AppIcons.chemistry,
         AppColors.iceblue,
       ),
-      _buildStreamCard(
-        'English',
-        english,
-        AppColors.blushpink,
-      ),
-      _buildStreamCard(
-        'Maths',
-        math,
-        AppColors.iceblue,
-      ),
+      _buildStreamCard('English', AppIcons.english, AppColors.blushpink),
+      _buildStreamCard('Maths', AppIcons.math, AppColors.iceblue),
     ];
   }
+}
 
 // Subject Listview card  widget
-  Widget _buildStreamCard(String title, String iconsubject, Color color) {
-    return Container(
-      width: 350,
-      height: 64,
-      margin: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      padding: EdgeInsets.all(16.0),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        children: [
-          SvgPicture.asset(
-            iconsubject, // Path to your SVG file
-            width: 24, // Set the width
-            height: 24, // Set the height
-          ),
-          SizedBox(width: 20.0),
-          Text(
-            title,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
-        ],
-      ),
-    );
-  }
+Widget _buildStreamCard(String title, String iconsubject, Color color) {
+  return Container(
+    width: 350,
+    height: 64,
+    margin: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+    padding: EdgeInsets.all(16.0),
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Row(
+      children: [
+        SvgPicture.asset(
+          iconsubject, // Path to your SVG file
+          width: 24, // Set the width
+          height: 24, // Set the height
+        ),
+        SizedBox(width: 20.0),
+        Text(
+          title,
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+      ],
+    ),
+  );
 }

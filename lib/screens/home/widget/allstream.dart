@@ -1,77 +1,72 @@
+import 'package:aql_school_app/constants/icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
-import 'package:machinetestlqal/constants/icons.dart';
-
 import '../../../constants/colors.dart';
 import '../../../constants/image.dart';
 
-class AllStremramCard extends StatelessWidget {
-  const AllStremramCard({
-    super.key,
-  });
+class AllStreamCard extends StatelessWidget {
+  const AllStreamCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 195,
+      width: 210,
       height: 230,
       child: Card(
         color: AppColors.creamypeach,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         elevation: 0,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(width: 10),
-            //image container in All Stream Card
+            // Image Container
             Padding(
-              padding: const EdgeInsets.only(left: 13, right: 13, top: 15),
+              padding: const EdgeInsets.only(left: 14, right: 14, top: 16),
               child: Container(
-                width: 166,
+                width: double.infinity,
                 height: 104,
                 decoration: BoxDecoration(
-                  border: Border.all(
-                    color: Colors.grey,
-                    width: 2.0,
-                  ),
+                  border: Border.all(color: Colors.grey.shade400, width: 1.5),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Image.asset(
-                    allsterampng, // Provide the correct path to your image asset
+                    AppImages.allStreamPng, // Correct image path
                     fit: BoxFit.contain,
                   ),
                 ),
               ),
             ),
 
+            const SizedBox(height: 12),
+
+            // Title and Subtitle
             Padding(
-              padding: const EdgeInsets.only(left: 14, right: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                children: const [
                   Text(
-                    'Plus tow scince',
+                    'Plus Two Science',
                     style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                       color: Colors.black,
                     ),
                   ),
+                  SizedBox(height: 4),
                   Text(
-                    '6 Subjects | 84 Chapters',
-                    style: TextStyle(fontSize: 16, color: Colors.black54),
+                    '06 Subjects | 84 Chapters',
+                    style: TextStyle(fontSize: 13, color: Colors.black54),
                   ),
                 ],
               ),
             ),
 
-            SizedBox(height: 20),
-            // Buttons Submitted
+            const Spacer(),
+
+            // Subscribe Button
             Center(
               child: ElevatedButton(
                 onPressed: () {},
@@ -80,33 +75,31 @@ class AllStremramCard extends StatelessWidget {
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
-                    side: BorderSide(color: Colors.black12),
-
-                    // Rounded corners
+                    side: const BorderSide(color: Colors.black12),
                   ),
-                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SvgPicture.asset(
-                      crown, // icon crown
-                      height: 20,
-                      width: 20,
-                    ),
-                    SizedBox(width: 8),
-                    Text(
+                    SvgPicture.asset(AppIcons.crown, height: 18, width: 18),
+                    const SizedBox(width: 8),
+                    const Text(
                       "Subscribe",
                       style: TextStyle(
                         color: Colors.black87,
                         fontWeight: FontWeight.w500,
-                        fontSize: 16,
+                        fontSize: 14,
                       ),
                     ),
                   ],
                 ),
               ),
             ),
+            const SizedBox(height: 12),
           ],
         ),
       ),

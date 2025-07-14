@@ -1,7 +1,9 @@
+
+import 'package:aql_school_app/screens/auth/widget/stringcolor.dart';
+import 'package:aql_school_app/screens/main_stream/main_streams.dart';
+import 'package:aql_school_app/widgets/button.dart';
 import 'package:flutter/material.dart';
-import 'package:machinetestlqal/screens/main_stream/main_streams.dart';
-import 'package:machinetestlqal/widgets/button.dart';
-import 'package:machinetestlqal/screens/auth/widget/stringcolor.dart';
+
 import '../../constants/image.dart';
 import '../../constants/colors.dart';
 
@@ -25,7 +27,7 @@ class SignUpPage extends StatelessWidget {
             Align(
               alignment: Alignment.topCenter,
               child: Image.asset(
-                Sing_background, // Fixed typo
+                AppImages.signBackground, // Fixed typo
                 fit: BoxFit.cover,
                 width: double.infinity,
                 height: MediaQuery.of(context).size.height * 0.7,

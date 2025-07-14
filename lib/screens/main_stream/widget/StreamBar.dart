@@ -1,19 +1,13 @@
+import 'package:aql_school_app/screens/navigaction_bar.dart';
 import 'package:flutter/material.dart';
 
-import 'package:machinetestlqal/screens/navigaction_bar.dart';
-
 class Streambar extends StatelessWidget {
-  const Streambar({
-    super.key,
-  });
+  const Streambar({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(
-        top: 16,
-        bottom: 30,
-      ),
+      padding: const EdgeInsets.only(top: 16, bottom: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -22,18 +16,12 @@ class Streambar extends StatelessWidget {
             children: [
               Text(
                 'Streams',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
-                ),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
               ),
               SizedBox(height: 4),
               Text(
                 'Please select streams to enroll',
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.grey,
-                ),
+                style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
             ],
           ),
@@ -47,8 +35,10 @@ class Streambar extends StatelessWidget {
               minimumSize: Size(80, 45),
             ),
             onPressed: () {
-              Navigator.push(context,
-                  MaterialPageRoute(builder: (context) => NavigationBarx()));
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => NavigationBarx()),
+              );
               // Action for skip button
               print('Skip button pressed');
             },

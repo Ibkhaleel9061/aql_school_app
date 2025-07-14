@@ -129,8 +129,8 @@ class Response {
 
 class Student {
   String? id;
-  String? firstName;
-  String? lastName;
+  String? userDisplayName;
+ 
   String? email;
   String? phoneNumber;
   String? createdAt;
@@ -138,8 +138,7 @@ class Student {
 
   Student({
     this.id,
-    this.firstName,
-    this.lastName,
+    this.userDisplayName,
     this.email,
     this.phoneNumber,
     this.createdAt,
@@ -148,8 +147,7 @@ class Student {
 
   factory Student.fromJson(Map<String, dynamic> json) => Student(
         id: json["_id"],
-        firstName: json["firstName"],
-        lastName: json["lastName"],
+        userDisplayName: json["userDisplayName"],
         email: json["email"],
         phoneNumber: json["phoneNumber"],
         createdAt: json["createdAt"],
@@ -158,8 +156,7 @@ class Student {
 
   Map<String, dynamic> toJson() => {
         "_id": id,
-        "firstName": firstName,
-        "lastName": lastName,
+        "userDisplayName": userDisplayName,
         "email": email,
         "phoneNumber": phoneNumber,
         "createdAt": createdAt,

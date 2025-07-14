@@ -1,15 +1,19 @@
+
+import 'package:aql_school_app/constants/api_urls.dart';
+import 'package:aql_school_app/models/exam_result_model.dart';
 import 'package:flutter/material.dart';
-import 'package:machinetestlqal/constants/api_urls.dart';
+
 import 'package:http/http.dart' as http;
-import 'package:machinetestlqal/models/exam_result_model.dart';
+
 
 class ExamResultProvider with ChangeNotifier {
-  //bool _isLoading = false;
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
   ExamResultModel ? studentModelx;
 
   Future<void> fetchExamResults() async {
     studentModelx = null;
-    //_isLoading = true;
+    _isLoading = true;
 
     try {
       final response = await http.get(Uri.parse(
@@ -18,6 +22,7 @@ class ExamResultProvider with ChangeNotifier {
       if (response.statusCode == 200) {
         // Convert the JSON response body into a StudentModel object
         studentModelx = ExamResultModelFromJson(response.body);
+        
 
         //
         if (studentModelx?.response != null) {
@@ -37,7 +42,7 @@ class ExamResultProvider with ChangeNotifier {
     } catch (e) {
       print("Error: $e");
     } finally {
-      // _isLoading = false;
+      _isLoading = false;
       notifyListeners();
     }
   }

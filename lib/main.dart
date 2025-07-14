@@ -1,10 +1,10 @@
 import 'dart:async';
+import 'package:aql_school_app/constants/global_varible.dart';
+import 'package:aql_school_app/providers/athu_provider.dart';
+import 'package:aql_school_app/providers/exame_result_provider.dart';
+import 'package:aql_school_app/screens/auth/sing_in.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:machinetestlqal/constants/global_varible.dart';
-import 'package:machinetestlqal/providers/athu_provider.dart';
-import 'package:machinetestlqal/providers/exame_result_provider.dart';
-import 'package:machinetestlqal/screens/auth/sing_in.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'constants/colors.dart';
@@ -23,16 +23,14 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => ExamResultProvider())
+        ChangeNotifierProvider(create: (_) => ExamResultProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           scaffoldBackgroundColor: AppColors.xwhite,
           //app all text fonts
-          textTheme: GoogleFonts.manropeTextTheme(
-            Theme.of(context).textTheme,
-          ),
+          textTheme: GoogleFonts.manropeTextTheme(Theme.of(context).textTheme),
         ),
         home: const SplashScreen(),
       ),
@@ -54,28 +52,32 @@ class _SplashScreenState extends State<SplashScreen> {
     // Navigate to HomeScreen after 3 seconds
     Timer(const Duration(seconds: 10), () {
       checkToken();
-      Provider.of<ExamResultProvider>(context, listen: false).fetchExamResults();
+      Provider.of<ExamResultProvider>(
+        context,
+        listen: false,
+      ).fetchExamResults();
       // );
     });
   }
 
-  // Method to check token in get  SharedPreferences 
+  // Method to check token in get  SharedPreferences
   Future<void> checkToken() async {
     final prefs = await SharedPreferences.getInstance();
     token = prefs.getString('authToken') ?? '';
     studentId = prefs.getString('authUserId') ?? '';
     userName = prefs.getString('authUserName') ?? '';
-    userrole = prefs.getString('authUserRole') ?? '';
+    String userEmail = prefs.getString('authUserEmail') ?? '';
 
     // Delay for splash screen effect
     await Future.delayed(const Duration(seconds: 1));
     // Check if token exists
     if (token != '' && token.isNotEmpty) {
       debugPrint('***Token success***'); //$token
-      debugPrint(token);
-      debugPrint(studentId);
-      debugPrint(userName);
-      debugPrint(userrole);
+      debugPrint('Token = $token');
+      debugPrint(' studend ID = $studentId');
+      debugPrint('User Name = $userName');
+      debugPrint('User Email = $userEmail');
+
       // Token found, navigate to Home Page
       Navigator.pushReplacement(
         context,
@@ -97,7 +99,7 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Container(
         child: Center(
           child: Image.asset(
-            splshImg,
+            AppImages.splashImage, // Use the updated image path
             width: 174,
             height: 59,
             // Adjust size as needed
