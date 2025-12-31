@@ -18,8 +18,8 @@ class SignInPage extends StatefulWidget {
 
 class _SignInPageState extends State<SignInPage> {
   // Default credentials
-  final String _defaultEmail = '******salam74@hotmail.com';
-  final String _defaultPassword = '********';
+  final String _defaultEmail = 'abdulsalam74@hotmail.com';
+  final String _defaultPassword = 'Pachoos11-';
 
   @override
   void initState() {

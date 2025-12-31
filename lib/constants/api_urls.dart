@@ -10,4 +10,4 @@ class ApiUrls {
 }
 
 //'https://entrance-test-api.datahex.co/api/v1/auth/login'
-//https://entrance-test-api.datahex.co/api/v1/exam-result?student=671fbcf09c8c579c8621d0
+//https://entrance-test-api.datahex.co/api/v1/exam-result?student=671fbcf09c8c579c8621d077
